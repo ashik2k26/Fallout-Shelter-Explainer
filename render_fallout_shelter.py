@@ -220,6 +220,8 @@ def _pick(*chains):
 
 CLIP_INTERSECT = _pick(("ClipOp", "kIntersect"), ("ClipOp", "kIntersect_ClipOp"), ("kIntersect",))
 FILL_EO = _pick(("PathFillType", "kEvenOdd"), ("FillType", "kEvenOdd"), ("kEvenOdd",))
+_SCREEN = _pick(("BlendMode", "kScreen"), ("kScreen",))
+RGBA8888 = _pick(("ColorType", "kRGBA_8888_ColorType"), ("ColorType", "kRGBA_8888"), ("kRGBA_8888_ColorType",))
 
 
 def P(c=(0, 0, 0), a=1.0, stroke=0.0, shader=None, blend=None, blur=0.0, butt=False):
@@ -236,7 +238,7 @@ def P(c=(0, 0, 0), a=1.0, stroke=0.0, shader=None, blend=None, blur=0.0, butt=Fa
         p.setStrokeJoin(skia.Paint.kRound_Join)
         p.setStrokeCap(skia.Paint.kButt_Cap if butt else skia.Paint.kRound_Cap)
     if blend == "screen":
-        p.setBlendMode(skia.BlendMode.kScreen)
+        p.setBlendMode(_SCREEN)
     if blur > 0:
         p.setMaskFilter(skia.MaskFilter.MakeBlur(BLUR, blur))
     return p
@@ -430,7 +432,7 @@ def to_skimage(arr):
         arr = np.concatenate([arr, np.full(arr.shape[:2] + (1,), 255, np.uint8)], 2)
     arr = np.ascontiguousarray(arr.astype(np.uint8))
     try:
-        return skia.Image.fromarray(arr, colorType=skia.ColorType.kRGBA_8888_ColorType)
+        return skia.Image.fromarray(arr, colorType=RGBA8888)
     except TypeError:
         return skia.Image.fromarray(np.ascontiguousarray(arr[..., [2, 1, 0, 3]]))
 
@@ -1706,7 +1708,7 @@ def render(t, c):
 
 def surface_rgba(surf):
     try:
-        return surf.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)
+        return surf.toarray(colorType=RGBA8888)
     except TypeError:
         a = surf.toarray()
         return np.ascontiguousarray(a[..., [2, 1, 0, 3]])
