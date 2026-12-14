@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+outputs/seg_*.mp4
+outputs/concat.txt
+outputs/frame_*.png

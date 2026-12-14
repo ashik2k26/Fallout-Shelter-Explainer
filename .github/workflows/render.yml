@@ -1,0 +1,62 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "render_fallout_shelter.py"
+      - ".github/workflows/render.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libfontconfig1
+
+      - name: Install Python packages
+        run: pip install "skia-python==87.6" "numpy<2" scipy pillow
+
+      - name: Smoke test (single frames)
+        run: python render_fallout_shelter.py frame 0.5 22.5 38.8
+
+      - name: Contact sheet
+        run: python render_fallout_shelter.py sheet
+
+      - name: Render video (3 segments + concat)
+        run: python render_fallout_shelter.py video
+
+      - name: Upload outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fallout-shelter-video
+          path: outputs/
+
+      - name: Commit outputs back to the repo
+        if: success()
+        run: |
+          rm -f outputs/frame_*.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs
+          git commit -m "Render outputs [skip ci]" || exit 0
+          git pull --rebase
+          git push
