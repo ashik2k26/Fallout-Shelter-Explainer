@@ -1,0 +1,19 @@
+codec_name=h264
+width=720
+height=1280
+pix_fmt=yuv420p
+r_frame_rate=24/1
+nb_read_frames=1080
+duration=45.000000
+joins checked at frames: [359, 360, 719, 720, 1079]
+
+Caption timing (start-end word):
+ 0.00- 5.00  A nuclear flash on the horizon. Your house is not a shelter.
+ 5.00-10.00  Fallout dust rains down for days, and its rays pass straight through walls.
+10.00-15.00  Fix: go underground. Dig a pit beside the house, three metres deep.
+15.00-20.00  Every 9 cm of packed earth halves the radiation. One metre blocks 99.9%.
+20.00-25.00  Problem: the blast wave slams down and can crush a flat roof.
+25.00-30.00  Fix: a curved concrete arch with steel rebar spreads the load sideways.
+30.00-35.00  Problem: sealed inside, your breath turns the air stale within hours.
+35.00-40.00  Fix: a hand-cranked blower pulls clean air through a filter. A bent entrance stops rays.
+40.00-45.00  In two weeks, fallout fades a thousand times. Dig deep, breathe, wait.
